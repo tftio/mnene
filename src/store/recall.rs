@@ -190,7 +190,7 @@ mod tests {
         let store = SqliteStore::open(&dir.path().join("mnene.db"))?;
 
         let memories = store.recall(&RecallOptions::default())?;
-        assert!(memories.is_empty());
+        assert_eq!(memories, [] as [crate::model::Memory; 0]);
         Ok(())
     }
 

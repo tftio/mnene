@@ -163,6 +163,30 @@ mod tests {
     }
 
     #[test]
+    fn scopes_deduplicates_null_and_literal_none_source_labels()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let mut store = SqliteStore::open(&dir.path().join("mnene.db"))?;
+        let prov = provenance("kb", None);
+        store.put("missing source", &[], &prov)?;
+        let legacy = store.put("literal source label", &[], &prov)?;
+        store.conn_mut().execute(
+            "UPDATE memories SET scope_source = 'none' WHERE id = ?1",
+            [legacy.to_string()],
+        )?;
+
+        assert_eq!(
+            store.scopes()?,
+            vec![ScopeSummary {
+                scope: "kb".to_string(),
+                count: 2,
+                sources: vec!["none".to_string()],
+            }]
+        );
+        Ok(())
+    }
+
+    #[test]
     fn scopes_ids_query_failure_is_a_storage_error() -> Result<(), Box<dyn std::error::Error>> {
         let dir = tempfile::tempdir()?;
         let mut store = SqliteStore::open(&dir.path().join("mnene.db"))?;

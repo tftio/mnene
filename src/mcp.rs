@@ -982,7 +982,7 @@ mod tests {
         let cfg = config(dir.path(), Some("agent-a"), Some("scope-a"));
 
         let responses = run(&cfg, &[])?;
-        assert!(responses.is_empty());
+        assert_eq!(responses, [] as [serde_json::Value; 0]);
         Ok(())
     }
 
@@ -1044,7 +1044,7 @@ mod tests {
         let cfg = config(dir.path(), Some("agent-a"), Some("scope-a"));
 
         let responses = run_one(&cfg, "{\"method\":\"ping\"}")?;
-        assert!(responses.is_empty());
+        assert_eq!(responses, [] as [serde_json::Value; 0]);
         Ok(())
     }
 
@@ -1066,7 +1066,7 @@ mod tests {
         let cfg = config(dir.path(), Some("agent-a"), Some("scope-a"));
 
         let responses = run_one(&cfg, "{\"jsonrpc\":\"2.0\"}")?;
-        assert!(responses.is_empty());
+        assert_eq!(responses, [] as [serde_json::Value; 0]);
         Ok(())
     }
 
@@ -1077,7 +1077,7 @@ mod tests {
         let notification = "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}";
 
         let responses = run_one(&cfg, notification)?;
-        assert!(responses.is_empty());
+        assert_eq!(responses, [] as [serde_json::Value; 0]);
         Ok(())
     }
 

@@ -1902,7 +1902,7 @@ fn meta_completions_bash_prints_a_non_empty_script_naming_the_binary()
         .clone();
     let script = String::from_utf8(output)?;
 
-    assert!(!script.trim().is_empty());
+    assert_ne!(script.trim(), "");
     assert!(script.contains("mnene"));
     Ok(())
 }
