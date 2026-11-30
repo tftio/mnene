@@ -215,7 +215,7 @@ mod tests {
             ..SearchOptions::default()
         };
         let scoped_b = store.search("widget", &narrowed_to_unused_scope)?;
-        assert!(scoped_b.is_empty());
+        assert_eq!(scoped_b, [] as [crate::model::SearchHit; 0]);
 
         let all_scopes = store.search("widget", &SearchOptions::default())?;
         assert_eq!(2, all_scopes.len());
@@ -260,7 +260,7 @@ mod tests {
         update?;
 
         let hidden = store.search("searchword", &SearchOptions::default())?;
-        assert!(hidden.is_empty());
+        assert_eq!(hidden, [] as [crate::model::SearchHit; 0]);
 
         let options = SearchOptions {
             include_superseded: true,
@@ -290,7 +290,7 @@ mod tests {
             ..SearchOptions::default()
         };
         let hits = store.search("searchword", &options)?;
-        assert!(hits.is_empty());
+        assert_eq!(hits, [] as [crate::model::SearchHit; 0]);
         Ok(())
     }
 
@@ -299,7 +299,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let store = SqliteStore::open(&dir.path().join("mnene.db"))?;
         let hits = store.search("", &SearchOptions::default())?;
-        assert!(hits.is_empty());
+        assert_eq!(hits, [] as [crate::model::SearchHit; 0]);
         Ok(())
     }
 
@@ -309,7 +309,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let store = SqliteStore::open(&dir.path().join("mnene.db"))?;
         let hits = store.search("***---:::", &SearchOptions::default())?;
-        assert!(hits.is_empty());
+        assert_eq!(hits, [] as [crate::model::SearchHit; 0]);
         Ok(())
     }
 
@@ -422,7 +422,7 @@ mod tests {
         assert_eq!(10, options.limit);
         assert!(!options.include_superseded);
         assert_eq!(None, options.scope);
-        assert!(options.required_tags.is_empty());
+        assert_eq!(options.required_tags, [] as [crate::model::Tag; 0]);
     }
 
     #[test]

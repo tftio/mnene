@@ -446,10 +446,10 @@ mod tests {
         assert_eq!(None, memory.supersedes);
         assert_eq!(None, memory.superseded_by);
         assert_eq!(prov, memory.provenance);
-        assert!(memory.tags.is_empty());
+        assert_eq!(memory.tags, [] as [crate::model::Tag; 0]);
         assert_eq!(None, memory.closed_at);
         assert_eq!(None, memory.closed_by);
-        assert!(!memory.created_at.is_empty());
+        assert_ne!(memory.created_at, "");
         Ok(())
     }
 
