@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.6](https://github.com/tftio/mnene/compare/v0.4.5...v0.4.6) - 2026-12-08
+
+### Other
+
+- update Cargo.toml dependencies
+
 ## [0.4.5](https://github.com/tftio/mnene/compare/v0.4.4...v0.4.5) - 2026-11-30
 
 ### Other
