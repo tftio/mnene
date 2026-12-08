@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.6](https://github.com/tftio/mnene/compare/v0.4.5...v0.4.6) - 2026-12-08
+
+### Other
+
+- *(deps)* update cargo dependencies (non-major) ([#31](https://github.com/tftio/mnene/pull/31))
+- *(deps)* update mise tool pins (non-major) ([#30](https://github.com/tftio/mnene/pull/30))
+
 ## [0.4.5](https://github.com/tftio/mnene/compare/v0.4.4...v0.4.5) - 2026-11-30
 
 ### Other
