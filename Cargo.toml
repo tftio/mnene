@@ -59,9 +59,9 @@ serde = { version = "1.0.229", features = ["derive"] }
 thiserror = "2.0.21"
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive", "env"] }
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 uuid = { version = "1.29.3", features = ["v7", "serde"] }
-jiff = "1.1.0"
+jiff = "1.1.1"
 serde_json = "1.0.157"
 tftio-lib = "0.4.3"
 toml = "1.2.3"
