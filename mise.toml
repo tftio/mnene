@@ -1,6 +1,6 @@
 [tools]
 rust = { version = "1.100.1", profile = "minimal", components = ["clippy", "rustfmt", "rust-src", "rust-analyzer", "llvm-tools"] }
-prek = "0.6.1"
+prek = "0.6.2"
 cocogitto = "7.0.0"
 taplo = "0.10.0"
 shellcheck = "0.12.0"
@@ -10,7 +10,7 @@ typos = "1.53.0"
 # `mise.lock`. A version embedded in a task's shell string is invisible to both,
 # and duplicating one across tasks lets the copies drift. The cargo backend
 # records a version and backend but no checksum or provenance.
-"cargo:cargo-nextest" = "0.9.152"
+"cargo:cargo-nextest" = "0.9.154"
 "cargo:cargo-machete" = "0.10.1"
 "cargo:cargo-audit" = "0.23.0"
 "cargo:cargo-deny" = "0.22.3"
