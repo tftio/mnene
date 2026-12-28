@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.7](https://github.com/tftio/mnene/compare/v0.4.6...v0.4.7) - 2026-12-28
+
+### Other
+
+- *(deps)* update cargo dependencies (non-major) ([#40](https://github.com/tftio/mnene/pull/40))
+- *(deps)* update mise tool pins (non-major) ([#38](https://github.com/tftio/mnene/pull/38))
+- *(deps)* update rust crate serde to 1.0.230 ([#39](https://github.com/tftio/mnene/pull/39))
+- *(deps)* update cargo dependencies (non-major) ([#35](https://github.com/tftio/mnene/pull/35))
+
 ## [0.4.6](https://github.com/tftio/mnene/compare/v0.4.5...v0.4.6) - 2026-12-08
 
 ### Other
